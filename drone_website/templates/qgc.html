@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+
+{% block title %}QGroundControl - Drone Technology Documentation{% endblock %}
+
+{% block content %}
+<h1>QGroundControl (QGC) Ground Station</h1>
+
+<div class="info-box">
+    <strong>QGroundControl:</strong> A universal ground station application that provides mission planning, vehicle control, telemetry monitoring, and parameter configuration for PX4 and ArduPilot systems. Built with modern web technologies, it runs on Windows, Linux, macOS, and mobile platforms.
+</div>
+
+<div style="text-align: center; margin: 30px 0;">
+    <img src="{{ url_for('static', filename='images/qgc.svg') }}" style="width: 200px; height: 200px; margin: 0 auto;">
+</div>
+
+<h2>What is QGroundControl?</h2>
+<p>
+    QGroundControl (QGC) is a fully open-source ground control station designed to interact with MAVLink-speaking autopilots. It abstracts platform differences, allowing the same ground station to work with PX4, ArduPilot, and other MAVLink implementations. The user interface is intuitive yet powerful, accommodating both beginners learning their first drone and professionals managing complex missions.
+</p>
+
+<p>
+    QGC is written in C++ with a Qt-based GUI and supports both desktop and mobile platforms through a unified codebase.
+</p>
+
+<h2>Key Features and Capabilities</h2>
+
+<h3>Mission Planning</h3>
+<ul class="feature-list">
+    <li>Drag-and-drop waypoint placement on map</li>
+    <li>Multiple mission types: Standard missions, survey patterns, structure scans</li>
+    <li>Automatic mission upload to autopilot</li>
+    <li>Vehicle speed and altitude configuration per waypoint</li>
+    <li>Geofencing to restrict flight boundaries</li>
+    <li>Rally points (return-to-base alternatives)</li>
+</ul>
+
+<h3>Parameter Configuration</h3>
+<p>
+    Configure autopilot behavior through an organized parameter editor:
+</p>
+<ul>
+    <li><strong>Sensor Calibration:</strong> IMU accelerometer/gyro, compass, airspeed sensor, barometer</li>
+    <li><strong>Control Parameters:</strong> PID tuning for attitude and speed control loops</li>
+    <li><strong>Navigation Settings:</strong> Waypoint radius, acceptance criteria, failsafe behavior</li>
+    <li><strong>Communication:</strong> Telemetry link configuration, data rate settings</li>
+    <li><strong>Advanced:</strong> Custom firmware parameters and vehicle-specific tuning</li>
+</ul>
+
+<h3>Real-Time Telemetry</h3>
+<p>
+    Monitor live flight data including:
+</p>
+<ul>
+    <li>Position and GPS status (number of satellites, HDOP)</li>
+    <li>Attitude (roll, pitch, yaw angles)</li>
+    <li>Airspeed and groundspeed</li>
+    <li>Altitude (relative and absolute)</li>
+    <li>Battery voltage and current consumption</li>
+    <li>Sensor readings (accelerometer, gyro, compass)</li>
+    <li>Flight mode and system state</li>
+</ul>
+
+<h3>Vehicle Control</h3>
+<p>
+    Direct control interface for manual operations:
+</p>
+<ul class="feature-list">
+    <li>Arm/disarm vehicle safely</li>
+    <li>Takeoff with specified altitude</li>
+    <li>Switch between flight modes (Manual, Stabilize, Altitude Hold, Autonomous)</li>
+    <li>Emergency landing and Return-To-Launch (RTL)</li>
+    <li>Manual flight control through gamepad or keyboard</li>
+</ul>
+
+<h2>Supported Platforms and Systems</h2>
+
+<h3>Flight Control Systems</h3>
+<p>
+    QGroundControl is compatible with any autopilot running MAVLink:
+</p>
+<ul>
+    <li><strong>PX4:</strong> Full support on all hardware variants</li>
+    <li><strong>ArduPilot:</strong> Complete compatibility with Copter, Plane, Rover, and Sub variants</li>
+    <li><strong>Generic MAVLink Systems:</strong> Works with custom implementations</li>
+</ul>
+
+<h3>Operating Systems</h3>
+<ul class="feature-list">
+    <li>Windows 10/11</li>
+    <li>Linux (Ubuntu, Debian, Fedora)</li>
+    <li>macOS 10.14+</li>
+    <li>Android</li>
+    <li>iOS</li>
+</ul>
+
+<p>
+    This multi-platform support enables mission planning on your desktop and field monitoring on tablets or smartphones.
+</p>
+
+<h2>Communication Methods</h2>
+<p>
+    QGroundControl can connect to autopilots via:
+</p>
+<ul>
+    <li><strong>USB Serial:</strong> Direct connection for development and configuration</li>
+    <li><strong>Telemetry Radio:</strong> Long-range 900 MHz or 2.4 GHz radios for field operations</li>
+    <li><strong>WiFi:</strong> Direct WiFi connection for testing and indoor flights</li>
+    <li><strong>Network:</strong> TCP/UDP connections for simulations and companion computer integration</li>
+</ul>
+
+<h2>Mission Planning Workflow</h2>
+
+<h3>Step-by-Step Process</h3>
+<ol>
+    <li>
+        <strong>Connect to Vehicle:</strong> 
+        <p>Plug in USB cable, telemetry radio, or WiFi module. QGC auto-detects the connection and establishes MAVLink link.</p>
+    </li>
+    <li>
+        <strong>Verify Home Position:</strong> 
+        <p>Confirm GPS lock and home location (where vehicle will return if needed).</p>
+    </li>
+    <li>
+        <strong>Plan Mission:</strong> 
+        <p>Switch to Plan tab. Click on map to place waypoints. Specify actions (wait, loops, conditional branches).</p>
+    </li>
+    <li>
+        <strong>Configure Parameters:</strong> 
+        <p>If needed, adjust speed, radius acceptance, RTL altitude in vehicle settings.</p>
+    </li>
+    <li>
+        <strong>Upload Mission:</strong> 
+        <p>Ensure vehicle is disarmed and armed. Click upload button to send mission to autopilot (stored in onboard memory).</p>
+    </li>
+    <li>
+        <strong>Execute:</strong> 
+        <p>Arm vehicle, switch to Auto mode. Vehicle follows mission autonomously while QGC displays real-time progress.</p>
+    </li>
+    <li>
+        <strong>Monitor and Log:</strong> 
+        <p>Watch telemetry streams. QGC logs all flight data for post-mission analysis.</p>
+    </li>
+</ol>
+
+<h2>Advanced Features</h2>
+
+<h3>Survey and Mapping</h3>
+<p>
+    QGroundControl includes specialized mission types for professional applications:
+</p>
+<ul>
+    <li><strong>Corridor Scan:</strong> Create flight paths along defined routes (for linear surveys)</li>
+    <li><strong>Structure Scan:</strong> Automated 3D inspection paths around buildings or structures</li>
+    <li><strong>Grid Survey:</strong> Systematic grid pattern over defined areas (used with camera for photogrammetry)</li>
+</ul>
+
+<h3>Flight Data Analysis</h3>
+<p>
+    Post-flight analysis tools include:
+</p>
+<ul>
+    <li>Flight log playback with adjustable speed</li>
+    <li>Real-time telemetry graph plotting</li>
+    <li>Data export for external analysis</li>
+    <li>Flight statistics and performance metrics</li>
+</ul>
+
+<h3>Vehicle Setup and Calibration</h3>
+<p>
+    QGC guides you through critical setup steps:
+</p>
+<ul class="feature-list">
+    <li>Flight controller firmware flashing</li>
+    <li>Sensor calibration (accel, gyro, compass, airspeed)</li>
+    <li>Radio calibration for manual control</li>
+    <li>Power module configuration</li>
+    <li>Safety configuration (failsafes, geofence)</li>
+</ul>
+
+<h2>Integration with Flight Control Systems</h2>
+
+<h3>PX4 Integration</h3>
+<p>
+    QGroundControl was originally developed alongside PX4 and offers seamless integration:
+</p>
+<ul>
+    <li>Automatic firmware detection and updates</li>
+    <li>Full access to all PX4 parameters</li>
+    <li>Optimization for PX4-specific features (multi-vehicle support, companion computer)</li>
+</ul>
+
+<h3>ArduPilot Integration</h3>
+<p>
+    QGC provides excellent support for ArduPilot, though some features may also be available in Mission Planner:
+</p>
+<ul>
+    <li>Complete vehicle control and monitoring</li>
+    <li>Mission upload and execution</li>
+    <li>Parameter configuration</li>
+    <li>Firmware management</li>
+</ul>
+
+<p>
+    Many ArduPilot users prefer QGC for its modern interface and cross-platform capability.
+</p>
+
+<h2>Why Choose QGroundControl?</h2>
+<ul class="feature-list">
+    <li>Works with both PX4 and ArduPilot (platform-agnostic)</li>
+    <li>Available on desktop and mobile platforms</li>
+    <li>Active development with regular feature improvements</li>
+    <li>Intuitive interface suitable for beginners and professionals</li>
+    <li>Open-source with transparent development</li>
+    <li>Free to use and modify</li>
+</ul>
+
+<h2>Common Tasks in QGroundControl</h2>
+
+<h3>Connecting to a Vehicle</h3>
+<pre><code>1. Plug in USB or telemetry radio
+2. Click Vehicle dropdown in top bar
+3. Select detected autopilot from list
+4. Confirm connection (icon shows connected status)
+5. If not detected: Check driver, USB port, or radio link</code></pre>
+
+<h3>Uploading a Firmware Update</h3>
+<pre><code>1. Connect vehicle via USB
+2. Go to Vehicle → Firmware
+3. Select vehicle type and autopilot
+4. Choose firmware version
+5. Click OK and wait for completion
+6. Vehicle reboots automatically</code></pre>
+
+<h3>Calibrating Compass</h3>
+<pre><code>1. Connect vehicle
+2. Go to Vehicle → Sensors
+3. Click Compass
+4. Place vehicle on level surface away from metal
+5. Select calibration method (Onboard preferred)
+6. Follow on-screen instructions (rotate vehicle in figure-8)
+7. Wait for completion confirmation</code></pre>
+
+<h2>Getting Started with QGroundControl</h2>
+<p>
+    Follow these steps to start:
+</p>
+<ol>
+    <li>Download QGroundControl from the official website (or use the <a href="/setup">setup guide</a>)</li>
+    <li>Install on your system (Windows, Linux, macOS)</li>
+    <li>Connect an autopilot via USB or simulator</li>
+    <li>Explore the main tabs: Fly (control), Plan (mission), Analyze (logs), Setup (configuration)</li>
+    <li>Start with simple missions and gradually increase complexity</li>
+</ol>
+
+<div class="success-box">
+    <strong>Tip:</strong> Use SITL simulation to practice missions without connecting real hardware. QGC connects to SITL the same way as physical drones.
+</div>
+
+{% endblock %}

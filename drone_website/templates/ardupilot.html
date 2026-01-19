@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}ArduPilot - Drone Technology Documentation{% endblock %}
+
+{% block content %}
+<h1>ArduPilot Autopilot Platform</h1>
+
+<div class="info-box">
+    <strong>ArduPilot:</strong> A trusted, open-source autopilot system with over a decade of development. Known for reliability, extensive documentation, and a vibrant hobbyist community. Supports multicopters, fixed-wing aircraft, rovers, boats, and submarines.
+</div>
+
+<div style="text-align: center; margin: 30px 0;">
+    <img src="{{ url_for('static', filename='images/ardupilot.svg') }}" style="width: 200px; height: 200px; margin: 0 auto;">
+</div>
+
+<h2>What is ArduPilot?</h2>
+<p>
+    ArduPilot is a complete flight control software stack originating from the Arduino project. Its roots in the Arduino ecosystem make it accessible to developers and hobbyists while maintaining the capability to power professional systems. ArduPilot implements a traditional firmware architecture where the entire system runs as a cohesive application, rather than modular independent processes like PX4.
+</p>
+
+<p>
+    Written in C++ with extensive Arduino-compatible libraries, ArduPilot benefits from a mature ecosystem, hundreds of compatible hardware variants, and one of the largest communities in the autonomous vehicle space.
+</p>
+
+<h2>Supported Vehicle Types</h2>
+<p>
+    ArduPilot's comprehensive vehicle support includes:
+</p>
+
+<h3>Main Vehicle Categories</h3>
+<ul class="feature-list">
+    <li><strong>Copter:</strong> Multirotor helicopters (quadcopters, hexacopters, octocopters)</li>
+    <li><strong>Plane:</strong> Fixed-wing aircraft with traditional aerodynamic control</li>
+    <li><strong>Rover:</strong> Wheeled ground vehicles with steering and throttle</li>
+    <li><strong>Sub (Submarine):</strong> Underwater vehicles with depth and heading control</li>
+    <li><strong>Antenna Tracker:</strong> Ground-based systems for tracking aerial vehicles</li>
+</ul>
+
+<p>
+    Each variant has firmware optimized for its vehicle type, but they all share core autopilot libraries and philosophy.
+</p>
+
+<h2>ArduPilot Firmware Structure</h2>
+<p>
+    ArduPilot's architecture organizes functionality into logical layers:
+</p>
+
+<h3>Core Libraries</h3>
+<ul>
+    <li><strong>AP_AHRS:</strong> Attitude and Heading Reference System (sensor fusion, orientation calculation)</li>
+    <li><strong>AP_NavEKF:</strong> Extended Kalman Filter for state estimation and localization</li>
+    <li><strong>AP_Motors:</strong> Motor control mixer for converting desired attitude to motor commands</li>
+    <li><strong>AP_InertialSensor:</strong> IMU (Accelerometer, Gyroscope) handling and calibration</li>
+    <li><strong>AP_Compass:</strong> Magnetometer management and calibration</li>
+    <li><strong>AP_GPS:</strong> GPS parsing and multi-constellation support</li>
+    <li><strong>AP_Baro:</strong> Barometric altitude sensor fusion</li>
+</ul>
+
+<h3>Control Modules</h3>
+<ul>
+    <li><strong>Attitude Controller:</strong> Stabilizes roll, pitch, yaw to desired angles</li>
+    <li><strong>Speed Controller:</strong> Maintains desired velocity in autonomous modes</li>
+    <li><strong>Navigation Controller:</strong> Guides vehicle along programmed waypoint paths</li>
+    <li><strong>Mode Manager:</strong> Switches between manual, stabilized, and autonomous flight modes</li>
+</ul>
+
+<h3>Onboard Services</h3>
+<ul>
+    <li>Parameter storage and management (thousands of configurable parameters)</li>
+    <li>Telemetry transmission via MAVLink</li>
+    <li>SD card logging for post-flight analysis</li>
+    <li>Failsafe handling (low battery, GPS loss, radio loss)</li>
+</ul>
+
+<h2>Firmware Variants and Specialization</h2>
+<p>
+    While ArduPilot shares core libraries across all vehicles, each variant has specialized implementations:
+</p>
+
+<h3>ArduCopter (Multirotor)</h3>
+<p>
+    The most popular ArduPilot variant, optimized for multirotor helicopters:
+</p>
+<ul>
+    <li>Direct motor speed control via ESCs (Electronic Speed Controllers)</li>
+    <li>Advanced multi-rotor specific features: dynamic filtering, autotune, precision positioning</li>
+    <li>Extensive PID tuning parameters for different frame sizes</li>
+    <li>Redundancy for critical components (battery failsafe, compass failover)</li>
+</ul>
+
+<h3>ArduPlane (Fixed-Wing)</h3>
+<p>
+    Designed for traditional airplane dynamics:
+</p>
+<ul>
+    <li>Elevator, aileron, rudder, and throttle control mixing</li>
+    <li>Speed and altitude hold modes</li>
+    <li>Automatic landing with configurable descent profile</li>
+    <li>Adaptive control suited to different wing designs</li>
+</ul>
+
+<h3>Rover</h3>
+<p>
+    Adapted for wheeled ground vehicles:
+</p>
+<ul>
+    <li>Steering and throttle control (differential drive or ackermann steering)</li>
+    <li>Speed regulation and course correction</li>
+    <li>Obstacle avoidance via companion computer</li>
+</ul>
+
+<h2>Companion Tools and Ecosystem</h2>
+<p>
+    ArduPilot's mature ecosystem includes several supporting tools:
+</p>
+
+<h3>Mission Planner</h3>
+<p>
+    The primary Windows-based ground station for ArduPilot (though not exclusive):
+</p>
+<ul class="feature-list">
+    <li>Windows-centric design with deep ArduPilot integration</li>
+    <li>Mission planning, parameter tuning, firmware flashing</li>
+    <li>Comprehensive telemetry charting and data analysis</li>
+    <li>Specialized ArduPilot features not in QGroundControl</li>
+</ul>
+
+<h3>QGroundControl</h3>
+<p>
+    Universal cross-platform ground station (also supports PX4):
+</p>
+<ul>
+    <li>Works on Windows, Linux, macOS, Android, iOS</li>
+    <li>Simplified interface suitable for field operations</li>
+    <li>Good for basic missions and monitoring</li>
+</ul>
+
+<h3>MAVProxy</h3>
+<p>
+    Command-line tool for advanced users:
+</p>
+<ul>
+    <li>Powerful scripting capabilities for complex missions</li>
+    <li>Multiple telemetry streams and logging</li>
+    <li>Preferred by researchers and automation specialists</li>
+</ul>
+
+<h2>Flight Modes in ArduPilot</h2>
+<p>
+    ArduPilot provides numerous flight modes catering to different use cases:
+</p>
+
+<h3>Manual Modes</h3>
+<ul>
+    <li><strong>Stabilize:</strong> Pilot controls attitude; autopilot stabilizes against wind</li>
+    <li><strong>Acro:</strong> Direct gyro rate control; no stabilization (aerobatic flying)</li>
+    <li><strong>Drift:</strong> Accelerometer-based control with gradual leveling</li>
+</ul>
+
+<h3>Assisted Modes</h3>
+<ul>
+    <li><strong>AltHold:</strong> Pilot controls position; altitude maintained automatically</li>
+    <li><strong>Loiter:</strong> Maintains position and altitude via GPS (hovers in place)</li>
+    <li><strong>PosHold:</strong> GPS-assisted positioning with pilot override capability</li>
+</ul>
+
+<h3>Autonomous Modes</h3>
+<ul>
+    <li><strong>Auto:</strong> Executes programmed mission with waypoints and actions</li>
+    <li><strong>Guided:</strong> Accepts commands from ground station or companion computer in real-time</li>
+    <li><strong>RTL (Return to Launch):</strong> Automatically returns home and lands safely</li>
+    <li><strong>Circle:</strong> Flies in a circle at specified radius around a point</li>
+</ul>
+
+<h2>Key Features and Strengths</h2>
+<ul class="feature-list">
+    <li>Mature, battle-tested codebase with years of real-world deployment</li>
+    <li>Extensive hardware compatibility (dozens of autopilot boards)</li>
+    <li>Comprehensive parameter system enabling fine-tuning</li>
+    <li>Strong community with abundant tutorials and forum discussions</li>
+    <li>Excellent documentation for hobbyist and professional users</li>
+    <li>Regular firmware updates with new features</li>
+    <li>Cross-platform ground station support (Mission Planner, QGC, MAVProxy)</li>
+</ul>
+
+<h2>Hardware Platforms</h2>
+<p>
+    ArduPilot runs on numerous autopilot boards:
+</p>
+<ul>
+    <li><strong>Pixhawk Series:</strong> Industry-standard boards with proven reliability</li>
+    <li><strong>Cube:</strong> Modular autopilot with carrier boards</li>
+    <li><strong>Matek:</strong> Compact and feature-rich controllers</li>
+    <li><strong>Holybro:</strong> Professional-grade systems</li>
+    <li><strong>APM 2.6:</strong> Legacy platform still supported (deprecated for new projects)</li>
+</ul>
+
+<h2>PX4 vs ArduPilot: Key Differences</h2>
+
+<h3>Architecture Philosophy</h3>
+<ul>
+    <li><strong>PX4:</strong> Modular middleware-based approach, independent processes communicating via uORB</li>
+    <li><strong>ArduPilot:</strong> Monolithic firmware with tightly integrated components</li>
+</ul>
+
+<h3>Development Environment</h3>
+<ul>
+    <li><strong>PX4:</strong> Modern C++, ROS 2 integration, emphasizes research and extensibility</li>
+    <li><strong>ArduPilot:</strong> Traditional C++, Arduino heritage, emphasizes accessibility and stability</li>
+</ul>
+
+<h3>Use Case Alignment</h3>
+<ul>
+    <li><strong>PX4:</strong> Better for research, advanced robotics, ROS-based systems</li>
+    <li><strong>ArduPilot:</strong> Better for hobbyist projects, quick prototyping, proven reliability</li>
+</ul>
+
+<h3>Community</h3>
+<ul>
+    <li><strong>PX4:</strong> Growing professional and academic community, industry backing from Dronecode Foundation</li>
+    <li><strong>ArduPilot:</strong> Larger hobbyist community, extremely active forums, years of shared knowledge</li>
+</ul>
+
+<h2>Getting Started with ArduPilot</h2>
+<p>
+    Begin your ArduPilot journey:
+</p>
+<ol>
+    <li>Choose your vehicle variant (Copter, Plane, Rover) based on your hardware</li>
+    <li>Follow the <a href="/setup">setup guide</a> for your operating system</li>
+    <li>Install Mission Planner (Windows) or QGroundControl (all platforms)</li>
+    <li>Connect your autopilot board via USB</li>
+    <li>Run through the setup wizard (calibrations, sensor checks)</li>
+    <li>Start with simple flights in stabilize mode, progress to autonomous missions</li>
+</ol>
+
+<div class="success-box">
+    <strong>Community Tip:</strong> The ArduPilot Forums (discuss.ardupilot.org) have thousands of answered questions and walkthroughs. If you're stuck, someone has likely solved the problem before.
+</div>
+
+<h2>Learning Resources</h2>
+<ul>
+    <li><strong>Official ArduPilot Docs:</strong> Comprehensive guides for each vehicle variant</li>
+    <li><strong>Forums:</strong> Active community answering questions daily</li>
+    <li><strong>YouTube Tutorials:</strong> Setup, calibration, and flight demonstrations</li>
+    <li><strong>Companion Computer Integration:</strong> Advanced guides for ROS, Jetson, Raspberry Pi</li>
+</ul>
+
+{% endblock %}

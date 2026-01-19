@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Drone Technology Documentation{% endblock %}
+
+{% block content %}
+<h1>🚁 Drone Technology Documentation</h1>
+
+<div class="info-box">
+    <strong>Welcome to Drone Tech Docs:</strong> Your comprehensive guide to autonomous vehicle software, autopilot systems, and mission planning tools. Whether you're a student, developer, or enthusiast, this resource provides detailed information about the leading open-source drone platforms and their supporting ecosystems.
+</div>
+
+<h2>What Are Drones?</h2>
+<p>
+    Drones, or Unmanned Aerial Vehicles (UAVs), are aircraft systems that operate without onboard human pilots. Modern drones integrate sophisticated avionics, sensors, and computational systems that enable autonomous flight, real-time data collection, and complex mission execution. The software that powers these systems—such as flight controllers and ground control stations—represents the intersection of embedded systems, robotics, and aerospace engineering.
+</p>
+
+<h2>The Drone Ecosystem Overview</h2>
+<p>
+    The drone ecosystem consists of interconnected components:
+</p>
+<ul>
+    <li><strong>Flight Control Software:</strong> Runs on the drone's autopilot hardware; manages stabilization, navigation, and mission execution</li>
+    <li><strong>Ground Control Stations:</strong> Desktop or mobile applications that communicate with the drone for mission planning and telemetry monitoring</li>
+    <li><strong>Simulators:</strong> Software environments for testing flight behavior and mission logic without physical hardware</li>
+    <li><strong>Communication Protocols:</strong> Standardized messaging formats (MAVLink) that enable interoperability between different software components</li>
+    <li><strong>Firmware Variants:</strong> Different software builds optimized for specific vehicle types (multicopters, fixed-wing, rovers)</li>
+</ul>
+
+<h2>PX4 vs ArduPilot: A Comparison</h2>
+<p>
+    Two major open-source autopilot projects dominate the drone development landscape. Each has distinct characteristics, use cases, and communities:
+</p>
+
+<table class="comparison-table">
+    <thead>
+        <tr>
+            <th>Aspect</th>
+            <th>PX4</th>
+            <th>ArduPilot</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Architecture</strong></td>
+            <td>Modular, component-based real-time OS</td>
+            <td>Monolithic, traditional firmware structure</td>
+        </tr>
+        <tr>
+            <td><strong>Primary Language</strong></td>
+            <td>C++ with ROS 2 integration</td>
+            <td>C++ with Arduino heritage</td>
+        </tr>
+        <tr>
+            <td><strong>Vehicle Support</strong></td>
+            <td>Multicopter, fixed-wing, VTOL, rover, submarine</td>
+            <td>Copter, Plane, Rover, Sub, Antenna Tracker</td>
+        </tr>
+        <tr>
+            <td><strong>Ground Station</strong></td>
+            <td>QGroundControl (cross-platform)</td>
+            <td>Mission Planner (Windows), QGroundControl, MAVProxy</td>
+        </tr>
+        <tr>
+            <td><strong>Community</strong></td>
+            <td>Large, industry-backed (Dronecode)</td>
+            <td>Very large, hobbyist-friendly</td>
+        </tr>
+        <tr>
+            <td><strong>Simulation</strong></td>
+            <td>Gazebo, jMAVSim, native SITL</td>
+            <td>SITL with Gazebo, Webots support</td>
+        </tr>
+        <tr>
+            <td><strong>Learning Curve</strong></td>
+            <td>Steeper (modern architecture)</td>
+            <td>Gentler (mature, well-documented)</td>
+        </tr>
+        <tr>
+            <td><strong>Industry Adoption</strong></td>
+            <td>Growing in commercial/research</td>
+            <td>Dominant in hobby/prosumer segment</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>MAVLink Protocol</h2>
+<p>
+    MAVLink (Micro Air Vehicle Link) is a lightweight, header-only message marshaling library designed for communicating with small unmanned vehicles. It serves as the communication backbone between:
+</p>
+<ul>
+    <li>Flight controller and ground station</li>
+    <li>Flight controller and companion computer</li>
+    <li>Multiple vehicles in swarm scenarios</li>
+    <li>Simulation environments and flight controllers</li>
+</ul>
+<p>
+    Both PX4 and ArduPilot implement MAVLink, enabling you to use the same ground control stations with either autopilot. The protocol defines standard message formats for telemetry (position, orientation, sensor readings) and commands (arm, takeoff, navigate to waypoint).
+</p>
+
+<h2>Who Should Use This Documentation?</h2>
+<p>
+    This resource is designed for:
+</p>
+<ul class="feature-list">
+    <li><strong>Students and Researchers:</strong> Learning autonomous systems, control theory, and robotics through practical implementation</li>
+    <li><strong>Hobbyist Developers:</strong> Building custom drone projects with open-source tools</li>
+    <li><strong>Professional Engineers:</strong> Deploying drone systems for industrial applications, research, or services</li>
+    <li><strong>Systems Integrators:</strong> Combining autopilot software with custom hardware and sensors</li>
+    <li><strong>Educators:</strong> Teaching drone technology and autonomous systems in academic settings</li>
+</ul>
+
+<h2>Getting Started</h2>
+<p>
+    Choose your path forward:
+</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0;">
+    <a href="/px4" style="text-decoration: none;">
+        <div style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(124, 58, 237, 0.05)); border: 1px solid rgba(0, 212, 255, 0.3); border-radius: 12px; padding: 20px; transition: all 0.3s ease; text-align: center;">
+            <img src="{{ url_for('static', filename='images/px4.svg') }}" style="width: 120px; height: 120px; margin: 0 auto 15px; border: none; padding: 0; box-shadow: none;">
+            <h3 style="margin: 10px 0; color: #00D4FF;">Explore PX4</h3>
+            <p style="color: #a0aec0; font-size: 0.9em; margin: 0;">Modern autopilot platform</p>
+        </div>
+    </a>
+    
+    <a href="/ardupilot" style="text-decoration: none;">
+        <div style="background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 107, 53, 0.05)); border: 1px solid rgba(255, 107, 53, 0.3); border-radius: 12px; padding: 20px; transition: all 0.3s ease; text-align: center;">
+            <img src="{{ url_for('static', filename='images/ardupilot.svg') }}" style="width: 120px; height: 120px; margin: 0 auto 15px; border: none; padding: 0; box-shadow: none;">
+            <h3 style="margin: 10px 0; color: #FF6B35;">Explore ArduPilot</h3>
+            <p style="color: #a0aec0; font-size: 0.9em; margin: 0;">Reliable flight system</p>
+        </div>
+    </a>
+    
+    <a href="/qgc" style="text-decoration: none;">
+        <div style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(124, 58, 237, 0.05)); border: 1px solid rgba(124, 58, 237, 0.3); border-radius: 12px; padding: 20px; transition: all 0.3s ease; text-align: center;">
+            <img src="{{ url_for('static', filename='images/qgc.svg') }}" style="width: 120px; height: 120px; margin: 0 auto 15px; border: none; padding: 0; box-shadow: none;">
+            <h3 style="margin: 10px 0; color: #A855F7;">QGroundControl</h3>
+            <p style="color: #a0aec0; font-size: 0.9em; margin: 0;">Universal ground station</p>
+        </div>
+    </a>
+    
+    <a href="/missionplanner" style="text-decoration: none;">
+        <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; padding: 20px; transition: all 0.3s ease; text-align: center;">
+            <img src="{{ url_for('static', filename='images/mission_planner.svg') }}" style="width: 120px; height: 120px; margin: 0 auto 15px; border: none; padding: 0; box-shadow: none;">
+            <h3 style="margin: 10px 0; color: #10B981;">Mission Planner</h3>
+            <p style="color: #a0aec0; font-size: 0.9em; margin: 0;">Windows ground control</p>
+        </div>
+    </a>
+</div>
+
+<div class="success-box">
+    <strong>Pro Tip:</strong> Many developers use both PX4 and ArduPilot across different projects. Starting with one and learning the other expands your skill set and enables better platform selection for specific applications.
+</div>
+
+<h2>Next Steps</h2>
+<p>
+    Begin by understanding the <a href="/px4">PX4 autopilot system</a> or dive into <a href="/ardupilot">ArduPilot</a> based on your interests. Use the <a href="/qgc">QGroundControl guide</a> to learn mission planning, and follow the <a href="/setup">OS-specific setup instructions</a> to get your development environment ready.
+</p>
+
+{% endblock %}

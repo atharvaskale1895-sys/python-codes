@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Drone Technology Documentation{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li class="site-title">🚁 Drone Tech Docs</li>
+            <li><a href="/" {% if request.path == '/' %}class="active"{% endif %}>Home</a></li>
+            <li><a href="/px4" {% if request.path == '/px4' %}class="active"{% endif %}>PX4</a></li>
+            <li><a href="/qgc" {% if request.path == '/qgc' %}class="active"{% endif %}>QGroundControl</a></li>
+            <li><a href="/ardupilot" {% if request.path == '/ardupilot' %}class="active"{% endif %}>ArduPilot</a></li>
+            <li><a href="/missionplanner" {% if request.path == '/missionplanner' %}class="active"{% endif %}>Mission Planner</a></li>
+            <li><a href="/setup" {% if request.path == '/setup' %}class="active"{% endif %}>Setup</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Drone Technology Documentation. Educational resource for autonomous vehicle development.</p>
+        <p>Building tomorrow's autonomous systems today.</p>
+        <div class="footer-credit">
+            🚁 Created by Atharva Kale
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}PX4 Autopilot - Drone Technology Documentation{% endblock %}
+
+{% block content %}
+<h1>PX4 Autopilot System</h1>
+
+<div class="info-box">
+    <strong>PX4:</strong> An open-source autopilot platform designed for autonomous vehicles with a focus on modularity, extensibility, and real-time performance. Developed by the Dronecode Foundation, PX4 powers commercial and research drones worldwide.
+</div>
+
+<div style="text-align: center; margin: 30px 0;">
+    <img src="{{ url_for('static', filename='images/px4.svg') }}" style="width: 200px; height: 200px; margin: 0 auto;">
+</div>
+
+<h2>What is PX4?</h2>
+<p>
+    PX4 is a complete flight control software stack that runs on embedded autopilot hardware. Unlike traditional firmware approaches, PX4 employs a modular, middleware-based architecture inspired by real-time operating systems. This design allows developers to:
+</p>
+<ul>
+    <li>Develop and test software modules independently</li>
+    <li>Integrate ROS 2 (Robot Operating System) for advanced robotics applications</li>
+    <li>Deploy the same codebase across diverse hardware platforms</li>
+    <li>Rapidly prototype new algorithms and control strategies</li>
+    <li>Access comprehensive simulation environments before flying actual hardware</li>
+</ul>
+
+<p>
+    PX4 is written primarily in C++ and runs on various autopilot boards such as Pixhawk, CUAV, and other ARM-based flight controllers.
+</p>
+
+<h2>Supported Vehicle Types</h2>
+<p>
+    PX4's modular architecture enables support for multiple vehicle configurations:
+</p>
+<ul class="feature-list">
+    <li><strong>Quadcopters (Multicopters):</strong> Most common platform; 4-8 rotors with direct control</li>
+    <li><strong>Fixed-Wing Aircraft:</strong> Traditional airplane control with elevon and throttle mixing</li>
+    <li><strong>VTOL (Vertical Takeoff and Landing):</strong> Hybrid aircraft combining multicopter and fixed-wing capabilities</li>
+    <li><strong>Rovers (Ground Vehicles):</strong> Wheeled platforms with steering and throttle control</li>
+    <li><strong>Submarines:</strong> Underwater vehicles with depth and heading control</li>
+    <li><strong>Boats and Blimps:</strong> Experimental and specialized platforms</li>
+</ul>
+
+<h2>PX4 Architecture Overview</h2>
+<p>
+    PX4's architecture separates concerns into distinct layers and modules:
+</p>
+
+<h3>Core Components</h3>
+<ul>
+    <li><strong>Real-Time Operating System (RTOS):</strong> NuttX or ChibiOS provides real-time task scheduling and hardware abstraction</li>
+    <li><strong>Middleware Layer:</strong> uORB (micro Object Request Broker) enables inter-process communication between independent modules</li>
+    <li><strong>Flight Stack:</strong> Navigation, control, and estimation algorithms running as independent modules</li>
+    <li><strong>Device Drivers:</strong> Platform-specific implementations for sensors (IMU, compass, barometer), communication interfaces (CAN, I2C, SPI), and actuators</li>
+    <li><strong>System Services:</strong> Parameters, logging, time synchronization, and fault detection</li>
+</ul>
+
+<h3>Flight Control Pipeline</h3>
+<p>
+    The typical execution flow in PX4:
+</p>
+<pre><code>Sensor Reading (IMU, GPS) 
+    ↓
+State Estimation (EKF - Extended Kalman Filter)
+    ↓
+Navigation Module (Path Planning)
+    ↓
+Attitude Controller (Roll/Pitch/Yaw)
+    ↓
+Mixer (Motor Commands)
+    ↓
+Actuators (ESC/Servo)</code></pre>
+
+<h2>PX4 and QGroundControl Workflow</h2>
+<p>
+    PX4 is designed to work seamlessly with QGroundControl (QGC), a universal ground station application:
+</p>
+
+<h3>Typical Development Workflow</h3>
+<ol>
+    <li><strong>Simulation:</strong> Test missions and algorithms using SITL (Software-in-the-Loop) with Gazebo or jMAVSim</li>
+    <li><strong>Configuration:</strong> Connect to autopilot via USB, use QGC to set parameters and calibrate sensors</li>
+    <li><strong>Mission Planning:</strong> Design waypoint missions in QGC's intuitive interface</li>
+    <li><strong>Flight Testing:</strong> Monitor real-time telemetry (position, attitude, battery, sensor data) in QGC while drone executes mission</li>
+    <li><strong>Data Analysis:</strong> Review logged flight data for debugging and optimization</li>
+</ol>
+
+<div class="info-box">
+    <strong>MAVLink Communication:</strong> PX4 and QGC communicate via MAVLink protocol over serial, telemetry radio, or network connection. This allows remote monitoring and can be extended with custom companion computers.
+</div>
+
+<h2>Use Cases and Applications</h2>
+
+<h3>Simulation and Development</h3>
+<p>
+    One of PX4's greatest strengths is its mature simulation ecosystem:
+</p>
+<ul>
+    <li><strong>SITL (Software-in-the-Loop):</strong> Run PX4 code directly on your PC with simulated sensors</li>
+    <li><strong>Gazebo Integration:</strong> Physics-based simulation with realistic sensor behavior</li>
+    <li><strong>jMAVSim:</strong> Lightweight alternative for quick testing</li>
+    <li><strong>Parallel SITL Sessions:</strong> Run multiple drone instances simultaneously for swarm testing</li>
+</ul>
+
+<p>
+    This allows you to develop and validate control algorithms entirely in software before risking hardware.
+</p>
+
+<h3>Real Drone Operations</h3>
+<p>
+    PX4's reliability and advanced features make it suitable for:
+</p>
+<ul>
+    <li><strong>Autonomous Missions:</strong> GPS-denied environments using visual odometry or other sensors</li>
+    <li><strong>Research Projects:</strong> Custom control algorithms, computer vision integration, sensor fusion experimentation</li>
+    <li><strong>Industrial Applications:</strong> Mapping, inspection, surveillance with RTK-GPS precision</li>
+    <li><strong>Educational Platforms:</strong> Learning embedded systems, control theory, and robotics</li>
+</ul>
+
+<h2>Key Features</h2>
+<ul class="feature-list">
+    <li>Multi-vehicle support with single codebase</li>
+    <li>Advanced state estimation using EKF (Extended Kalman Filter)</li>
+    <li>ROS 2 integration for research and advanced applications</li>
+    <li>Companion computer support for secondary computing tasks</li>
+    <li>Modular design enabling custom algorithm implementation</li>
+    <li>Cross-platform ground station compatibility (QGroundControl)</li>
+    <li>Comprehensive flight logs and data analysis</li>
+    <li>Active development with regular feature additions</li>
+</ul>
+
+<h2>PX4 vs ArduPilot</h2>
+<p>
+    While both are excellent autopilot systems, they differ in philosophy and implementation:
+</p>
+<ul>
+    <li><strong>PX4:</strong> Modern, modular architecture with stronger emphasis on research and advanced integration (ROS 2)</li>
+    <li><strong>ArduPilot:</strong> Mature, traditional firmware design with extensive hobby community and documentation</li>
+</ul>
+<p>
+    Choose PX4 if you're building a research platform or need ROS integration. Choose ArduPilot if you want extensive community support and proven stability in hobbyist applications.
+</p>
+
+<h2>Getting Started with PX4</h2>
+<p>
+    To begin:
+</p>
+<ol>
+    <li>Review the <a href="/setup">setup guide</a> for your operating system</li>
+    <li>Install development tools and firmware build environment</li>
+    <li>Run SITL simulation with Gazebo</li>
+    <li>Connect a supported autopilot board via USB</li>
+    <li>Use QGroundControl to configure and fly</li>
+</ol>
+
+<div class="success-box">
+    <strong>Recommended:</strong> Start with SITL simulation before purchasing hardware. This eliminates risk while you learn the platform.
+</div>
+
+<h2>Resources</h2>
+<ul>
+    <li>Official PX4 Documentation: Comprehensive guides and API references</li>
+    <li>Dronecode Foundation: Community and governance information</li>
+    <li>QGroundControl User Guide: Ground station features and workflows</li>
+    <li>Development Forums: Active community for technical discussions</li>
+</ul>
+
+{% endblock %}

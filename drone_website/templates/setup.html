@@ -1,0 +1,579 @@
+{% extends "base.html" %}
+
+{% block title %}Setup Guides - Drone Technology Documentation{% endblock %}
+
+{% block content %}
+<h1>Operating System Setup Guides</h1>
+
+<div class="info-box">
+    <strong>Setup Guides:</strong> Complete instructions for configuring your development environment on Windows, Linux, or macOS. These guides cover Python installation, essential tools, simulators, and USB driver configuration for drone development.
+</div>
+
+<h2>Choose Your Platform</h2>
+<p>
+    Select your operating system below for platform-specific installation instructions:
+</p>
+<ul>
+    <li><a href="#windows">Windows Setup</a></li>
+    <li><a href="#linux">Linux Setup</a></li>
+    <li><a href="#macos">macOS Setup</a></li>
+</ul>
+
+<hr>
+
+<h2 id="windows">Windows Setup Guide</h2>
+
+<h3>Prerequisites</h3>
+<p>
+    You will need:
+</p>
+<ul>
+    <li>Windows 10 or Windows 11</li>
+    <li>Administrator access for installing software</li>
+    <li>USB port for connecting autopilot hardware</li>
+    <li>Internet connection for downloading tools and dependencies</li>
+</ul>
+
+<h3>Step 1: Install Python</h3>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <h4>Download Python Installer</h4>
+    <p>
+        Visit the official Python website and download Python 3.10 or newer. Choose the Windows installer (64-bit recommended).
+    </p>
+    <p>
+        <strong>Important:</strong> During installation, check the box "Add Python to PATH". This is essential for command-line tool usage.
+    </p>
+</div>
+
+<div class="step">
+    <span class="step-number">2</span>
+    <h4>Verify Python Installation</h4>
+    <p>
+        Open Command Prompt or PowerShell and run:
+    </p>
+    <pre><code>python --version</code></pre>
+    <p>
+        You should see your Python version (e.g., Python 3.10.5). If this doesn't work, Python wasn't added to PATH. Reinstall and check the PATH option.
+    </p>
+</div>
+
+<div class="step">
+    <span class="step-number">3</span>
+    <h4>Upgrade pip (Package Manager)</h4>
+    <p>
+        Pip is Python's package manager. Keep it updated:
+    </p>
+    <pre><code>python -m pip install --upgrade pip</code></pre>
+</div>
+
+<h3>Step 2: Install Essential Development Tools</h3>
+
+<div class="step">
+    <span class="step-number">4</span>
+    <h4>Install Git (Version Control)</h4>
+    <p>
+        Download and install Git from git-scm.com. Use default settings during installation.
+    </p>
+    <p>
+        Verify installation:
+    </p>
+    <pre><code>git --version</code></pre>
+</div>
+
+<div class="step">
+    <span class="step-number">5</span>
+    <h4>Install Visual Studio Code</h4>
+    <p>
+        Download from code.visualstudio.com and install. This is your primary editor for drone development.
+    </p>
+    <p>
+        Recommended extensions:
+    </p>
+    <ul>
+        <li>Python (by Microsoft)</li>
+        <li>C/C++ (by Microsoft)</li>
+        <li>Git Graph</li>
+        <li>CMake Tools</li>
+    </ul>
+</div>
+
+<div class="step">
+    <span class="step-number">6</span>
+    <h4>Install Flask (Python Web Framework)</h4>
+    <p>
+        For building web-based drone applications:
+    </p>
+    <pre><code>pip install Flask</code></pre>
+    <p>
+        Verify:
+    </p>
+    <pre><code>python -c "import flask; print(flask.__version__)"</code></pre>
+</div>
+
+<h3>Step 3: Ground Station Installation</h3>
+
+<div class="step">
+    <span class="step-number">7</span>
+    <h4>Install QGroundControl</h4>
+    <p>
+        Download the Windows installer from qgroundcontrol.com and run the installer.
+    </p>
+    <p>
+        After installation, verify by launching QGroundControl from the Start menu.
+    </p>
+</div>
+
+<div class="step">
+    <span class="step-number">8</span>
+    <h4>Install Mission Planner (Optional, for ArduPilot)</h4>
+    <p>
+        If working with ArduPilot, download Mission Planner from ardupilot.org.
+    </p>
+    <p>
+        Run the installer and follow the setup wizard. Mission Planner will prompt you to install required .NET components.
+    </p>
+</div>
+
+<h3>Step 4: USB Driver Configuration (Important!)</h3>
+
+<div class="warning-box">
+    <strong>Critical Step:</strong> Without proper USB drivers, your autopilot won't be recognized by your computer.
+</div>
+
+<div class="step">
+    <span class="step-number">9</span>
+    <h4>Install Silicon Labs USB Driver</h4>
+    <p>
+        Many autopilot boards (Pixhawk, CUAV) use Silicon Labs USB-to-Serial chips:
+    </p>
+    <ul>
+        <li>Visit Silicon Labs website</li>
+        <li>Search for "CP210x USB to UART Bridge VCP Drivers"</li>
+        <li>Download the Windows zip file</li>
+        <li>Extract and run CP210xVCPInstaller.exe</li>
+        <li>Follow the installation wizard</li>
+    </ul>
+    <p>
+        <strong>Note:</strong> Administrator privileges required.
+    </p>
+</div>
+
+<div class="step">
+    <span class="step-number">10</span>
+    <h4>Verify USB Connection</h4>
+    <p>
+        Connect your autopilot to USB:
+    </p>
+    <pre><code>1. Open Device Manager (right-click Start menu → Device Manager)
+2. Look for "Silicon Labs CP210x USB to UART Bridge" under Ports
+3. Note the COM port number (e.g., COM3)</code></pre>
+    <p>
+        If you see an unknown device with a yellow warning icon, the driver didn't install properly. Re-run the driver installer.
+    </p>
+</div>
+
+<h3>Step 5: Simulator Setup (Optional but Recommended)</h3>
+
+<div class="step">
+    <span class="step-number">11</span>
+    <h4>Install Gazebo (Advanced Simulation)</h4>
+    <p>
+        For advanced users wanting realistic physics simulation:
+    </p>
+    <pre><code>pip install pymavlink pyserial</code></pre>
+    <p>
+        For full Gazebo installation, follow the guide at gazebosim.org (advanced topic).
+    </p>
+</div>
+
+<h3>Windows Verification Checklist</h3>
+<ul class="feature-list">
+    <li>Python 3.10+ installed and in PATH</li>
+    <li>pip upgraded to latest version</li>
+    <li>Git installed and accessible from command line</li>
+    <li>VS Code installed with Python extension</li>
+    <li>QGroundControl launches without errors</li>
+    <li>USB driver installed and autopilot recognized in Device Manager</li>
+    <li>Flask importable in Python</li>
+</ul>
+
+<h3>Troubleshooting Windows Issues</h3>
+
+<h4>Python not recognized in command line</h4>
+<pre><code>Solution: Reinstall Python and explicitly check "Add Python to PATH"
+Or manually add Python to PATH:
+1. Search "Environment Variables" in Start menu
+2. Click "Edit the system environment variables"
+3. Click "Environment Variables" button
+4. Under "System variables", select "Path" and click Edit
+5. Click New and add: C:\Users\YourUsername\AppData\Local\Programs\Python\Python310</code></pre>
+
+<h4>USB autopilot not appearing in Device Manager</h4>
+<pre><code>Solution:
+1. Verify USB cable is working (test with phone or other device)
+2. Try different USB port
+3. Reinstall Silicon Labs driver
+4. Restart computer
+5. Check autopilot board has LED blinking (indicates power)</code></pre>
+
+<h4>Mission Planner won't start</h4>
+<pre><code>Solution:
+1. Ensure .NET Framework 4.7+ installed (Mission Planner installer should handle)
+2. Right-click installer → "Run as Administrator"
+3. On latest Windows, use Windows Sandbox or Virtual Machine if needed</code></pre>
+
+<hr>
+
+<h2 id="linux">Linux Setup Guide</h2>
+
+<h3>Prerequisites</h3>
+<p>
+    You will need:
+</p>
+<ul>
+    <li>Ubuntu 20.04 LTS or newer (or compatible distribution)</li>
+    <li>sudo access for installing packages</li>
+    <li>Terminal familiarity</li>
+    <li>USB port for autopilot connection</li>
+</ul>
+
+<h3>Step 1: Update System Packages</h3>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <h4>Update Package Manager</h4>
+    <pre><code>sudo apt update
+sudo apt upgrade -y</code></pre>
+</div>
+
+<h3>Step 2: Install Python</h3>
+
+<div class="step">
+    <span class="step-number">2</span>
+    <h4>Install Python Development Tools</h4>
+    <pre><code>sudo apt install python3 python3-dev python3-pip -y</code></pre>
+    <p>
+        Verify installation:
+    </p>
+    <pre><code>python3 --version
+pip3 --version</code></pre>
+</div>
+
+<div class="step">
+    <span class="step-number">3</span>
+    <h4>Upgrade pip and Install Build Tools</h4>
+    <pre><code>pip3 install --upgrade pip setuptools wheel</code></pre>
+</div>
+
+<h3>Step 3: Install Essential Development Tools</h3>
+
+<div class="step">
+    <span class="step-number">4</span>
+    <h4>Install Git and Build Essentials</h4>
+    <pre><code>sudo apt install git build-essential cmake -y</code></pre>
+</div>
+
+<div class="step">
+    <span class="step-number">5</span>
+    <h4>Install VS Code</h4>
+    <pre><code>sudo snap install code --classic</code></pre>
+    <p>
+        Or download from code.visualstudio.com for the latest version.
+    </p>
+</div>
+
+<div class="step">
+    <span class="step-number">6</span>
+    <h4>Install Flask</h4>
+    <pre><code>pip3 install Flask</code></pre>
+</div>
+
+<h3>Step 4: USB Driver Configuration (udev Rules)</h3>
+
+<div class="step">
+    <span class="step-number">7</span>
+    <h4>Setup USB Permissions</h4>
+    <p>
+        Create udev rules to allow non-root USB access:
+    </p>
+    <pre><code>sudo nano /etc/udev/rules.d/99-autopilot.rules</code></pre>
+    <p>
+        Add the following lines:
+    </p>
+    <pre><code># Pixhawk/CUAV autopilots
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE="0666", GROUP="dialout"
+
+# Generic USB Serial
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="067b", ATTRS{idProduct}=="2303", MODE="0666", GROUP="dialout"
+
+# STM32 bootloader
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0666", GROUP="dialout"</code></pre>
+    <p>
+        Save (Ctrl+O, Enter, Ctrl+X).
+    </p>
+</div>
+
+<div class="step">
+    <span class="step-number">8</span>
+    <h4>Add User to dialout Group</h4>
+    <p>
+        This allows USB access without sudo:
+    </p>
+    <pre><code>sudo usermod -a -G dialout $USER</code></pre>
+    <p>
+        Log out and log back in for changes to take effect.
+    </p>
+</div>
+
+<div class="step">
+    <span class="step-number">9</span>
+    <h4>Reload udev Rules</h4>
+    <pre><code>sudo udevadm control --reload-rules
+sudo udevadm trigger</code></pre>
+</div>
+
+<h3>Step 5: Ground Station Installation</h3>
+
+<div class="step">
+    <span class="step-number">10</span>
+    <h4>Install QGroundControl</h4>
+    <pre><code>sudo apt install qgroundcontrol</code></pre>
+    <p>
+        Or download AppImage from qgroundcontrol.com for latest version.
+    </p>
+</div>
+
+<h3>Step 6: Optional - Simulator Tools</h3>
+
+<div class="step">
+    <span class="step-number">11</span>
+    <h4>Install Gazebo Simulator</h4>
+    <pre><code>sudo apt install gazebo libgazebo-dev -y</code></pre>
+</div>
+
+<div class="step">
+    <span class="step-number">12</span>
+    <h4>Install MAVLink and PySerial</h4>
+    <pre><code>pip3 install pymavlink pyserial</code></pre>
+</div>
+
+<h3>Linux Verification Checklist</h3>
+<ul class="feature-list">
+    <li>Python 3.8+ installed</li>
+    <li>pip3 accessible from terminal</li>
+    <li>Git installed and configured</li>
+    <li>VS Code installed</li>
+    <li>Flask importable in Python</li>
+    <li>User added to dialout group (no sudo needed for USB)</li>
+    <li>QGroundControl launches successfully</li>
+    <li>Autopilot appears in /dev/ttyUSB* when connected</li>
+</ul>
+
+<h3>Verify USB Connection on Linux</h3>
+<pre><code>1. Connect autopilot to USB
+2. Run: ls -la /dev/ttyUSB*
+3. You should see one or more entries like /dev/ttyUSB0
+4. Run: dmesg | tail (to see USB events)
+5. Launch QGroundControl and verify autopilot is detected</code></pre>
+
+<h3>Troubleshooting Linux Issues</h3>
+
+<h4>Permission denied when accessing USB port</h4>
+<pre><code>Solution:
+1. Run: sudo usermod -a -G dialout $USER
+2. Log out and log back in
+3. If still issues, try: sudo chmod 666 /dev/ttyUSB0 (temporary fix)</code></pre>
+
+<h4>QGroundControl won't launch</h4>
+<pre><code>Solution:
+1. Install dependencies: sudo apt install libqt5gui5
+2. If using AppImage: chmod +x QGroundControl.AppImage
+3. Run with debug: ./QGroundControl.AppImage -help</code></pre>
+
+<h4>USB device not recognized</h4>
+<pre><code>Solution:
+1. Verify cable: Use different USB cable or test with phone
+2. Check udev rules: cat /etc/udev/rules.d/99-autopilot.rules
+3. Reload rules: sudo udevadm control --reload-rules
+4. Try different USB port</code></pre>
+
+<hr>
+
+<h2 id="macos">macOS Setup Guide</h2>
+
+<h3>Prerequisites</h3>
+<p>
+    You will need:
+</p>
+<ul>
+    <li>macOS 10.14 or newer</li>
+    <li>Administrator access</li>
+    <li>USB port for autopilot connection</li>
+    <li>Internet connection</li>
+</ul>
+
+<h3>Step 1: Install Homebrew Package Manager</h3>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <h4>Install Homebrew</h4>
+    <p>
+        Homebrew is macOS's package manager. Open Terminal and run:
+    </p>
+    <pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
+    <p>
+        Verify installation:
+    </p>
+    <pre><code>brew --version</code></pre>
+</div>
+
+<h3>Step 2: Install Python</h3>
+
+<div class="step">
+    <span class="step-number">2</span>
+    <h4>Install Python via Homebrew</h4>
+    <pre><code>brew install python@3.10</code></pre>
+    <p>
+        Verify:
+    </p>
+    <pre><code>python3 --version
+pip3 --version</code></pre>
+</div>
+
+<div class="step">
+    <span class="step-number">3</span>
+    <h4>Upgrade pip</h4>
+    <pre><code>pip3 install --upgrade pip setuptools wheel</code></pre>
+</div>
+
+<h3>Step 3: Install Development Tools</h3>
+
+<div class="step">
+    <span class="step-number">4</span>
+    <h4>Install Git and Build Tools</h4>
+    <pre><code>brew install git cmake</code></pre>
+    <p>
+        You'll also need Xcode Command Line Tools:
+    </p>
+    <pre><code>xcode-select --install</code></pre>
+</div>
+
+<div class="step">
+    <span class="step-number">5</span>
+    <h4>Install VS Code</h4>
+    <pre><code>brew install --cask visual-studio-code</code></pre>
+    <p>
+        Or download directly from code.visualstudio.com
+    </p>
+</div>
+
+<div class="step">
+    <span class="step-number">6</span>
+    <h4>Install Flask</h4>
+    <pre><code>pip3 install Flask</code></pre>
+</div>
+
+<h3>Step 4: Ground Station Installation</h3>
+
+<div class="step">
+    <span class="step-number">7</span>
+    <h4>Install QGroundControl</h4>
+    <pre><code>brew install --cask qgroundcontrol</code></pre>
+    <p>
+        Or download from qgroundcontrol.com
+    </p>
+</div>
+
+<h3>Step 5: USB Driver Configuration</h3>
+
+<div class="step">
+    <span class="step-number">8</span>
+    <h4>macOS USB Setup</h4>
+    <p>
+        Unlike Windows and Linux, macOS handles USB-to-Serial devices automatically with minimal configuration. When you connect an autopilot:
+    </p>
+    <ul>
+        <li>macOS creates device files: /dev/tty.usbserial-* and /dev/cu.usbserial-*</li>
+        <li>No additional drivers usually needed for Silicon Labs chips</li>
+        <li>If needed, install CH340 driver: brew install wch-ch34x-usb-serial-driver</li>
+    </ul>
+</div>
+
+<div class="step">
+    <span class="step-number">9</span>
+    <h4>Verify USB Connection</h4>
+    <pre><code>1. Connect autopilot to USB
+2. In Terminal, run: ls -la /dev/tty.usbserial-*
+3. You should see the device file
+4. Launch QGroundControl and it should auto-detect the port</code></pre>
+</div>
+
+<h3>Step 6: Optional - Simulator Tools</h3>
+
+<div class="step">
+    <span class="step-number">10</span>
+    <h4>Install Gazebo</h4>
+    <pre><code>brew install gazebo</code></pre>
+</div>
+
+<h3>macOS Verification Checklist</h3>
+<ul class="feature-list">
+    <li>Homebrew installed and working</li>
+    <li>Python 3.10+ installed via Homebrew</li>
+    <li>pip3 accessible from Terminal</li>
+    <li>Git installed and configured</li>
+    <li>Xcode Command Line Tools installed</li>
+    <li>VS Code installed</li>
+    <li>Flask importable in Python</li>
+    <li>QGroundControl launches and detects autopilot</li>
+</ul>
+
+<h3>Verify USB Connection on macOS</h3>
+<pre><code>1. Connect autopilot
+2. In Terminal: ls -la /dev/tty.usbserial-*
+3. Or check System Information → Hardware → USB
+4. Launch QGroundControl → Comm Link dropdown shows the port</code></pre>
+
+<h3>Troubleshooting macOS Issues</h3>
+
+<h4>Autopilot not appearing in /dev/</h4>
+<pre><code>Solution:
+1. Verify USB cable works
+2. Try different USB port
+3. Install CH340 driver if needed: brew install wch-ch34x-usb-serial-driver
+4. Restart Mac</code></pre>
+
+<h4>QGroundControl won't launch or crashes</h4>
+<pre><code>Solution:
+1. Reinstall via Homebrew: brew reinstall --cask qgroundcontrol
+2. Check permissions: Right-click app → Open
+3. Update macOS to latest version</code></pre>
+
+<h4>Permission issues accessing USB device</h4>
+<pre><code>Solution:
+1. macOS usually handles this automatically
+2. If issues occur, restart the Mac
+3. Try: sudo chown $USER /dev/tty.usbserial-*</code></pre>
+
+<hr>
+
+<h2>Next Steps After Setup</h2>
+<p>
+    After completing setup on your operating system:
+</p>
+<ol>
+    <li>Read the <a href="/px4">PX4 documentation</a> or <a href="/ardupilot">ArduPilot documentation</a></li>
+    <li>Download and review <a href="/qgc">QGroundControl features</a></li>
+    <li>Connect your autopilot and verify communication in QGC</li>
+    <li>Run SITL simulation to practice before flying real hardware</li>
+    <li>Perform required calibrations (compass, accelerometer, radio)</li>
+    <li>Execute your first autonomous mission</li>
+</ol>
+
+<div class="success-box">
+    <strong>Pro Tip:</strong> Bookmark these setup guides. You'll reference them when setting up additional machines or installing updates. Keep your system packages updated monthly for security and stability.
+</div>
+
+{% endblock %}

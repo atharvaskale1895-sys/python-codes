@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}Mission Planner - Drone Technology Documentation{% endblock %}
+
+{% block content %}
+<h1>Mission Planner Ground Station</h1>
+
+<div class="info-box">
+    <strong>Mission Planner:</strong> A comprehensive Windows-based ground control station purpose-built for ArduPilot systems. Known for deep ArduPilot integration, advanced mission planning features, and extensive parameter tuning capabilities.
+</div>
+
+<div style="text-align: center; margin: 30px 0;">
+    <img src="{{ url_for('static', filename='images/mission_planner.svg') }}" style="width: 200px; height: 200px; margin: 0 auto;">
+</div>
+
+<h2>What is Mission Planner?</h2>
+<p>
+    Mission Planner is a desktop application developed specifically for ArduPilot autopilot control and configuration. Unlike QGroundControl (which aims for cross-platform universal support), Mission Planner is optimized for Windows and offers features tailored to ArduPilot's extensive parameter set and specialized functionality. For Windows-based ArduPilot users, Mission Planner remains the most full-featured option available.
+</p>
+
+<h2>Why Mission Planner is Windows-Centric</h2>
+<p>
+    Mission Planner's primary design target is Windows, for several practical reasons:
+</p>
+<ul>
+    <li><strong>Development Resources:</strong> The original developers focused on building the deepest integration for their primary platform</li>
+    <li><strong>User Base:</strong> Historically, the majority of ArduPilot users worked on Windows PCs</li>
+    <li><strong>Deep Integration:</strong> Windows-specific features and system calls enable tighter coupling with the OS</li>
+    <li><strong>Mature Ecosystem:</strong> Years of development on Windows created extensive feature depth</li>
+</ul>
+
+<p>
+    While some community members have created Linux and macOS versions, the officially supported version is Windows. Users on other platforms generally prefer QGroundControl, which provides excellent ArduPilot support with native cross-platform code.
+</p>
+
+<h2>Main Features and Capabilities</h2>
+
+<h3>Mission Planning Interface</h3>
+<p>
+    Mission Planner provides an advanced mission editor:
+</p>
+<ul class="feature-list">
+    <li>Map-based waypoint placement with multiple base maps (Google, Bing, OpenStreetMap)</li>
+    <li>Visual mission preview showing flight path</li>
+    <li>Waypoint action selection (navigate, loops, conditional logic)</li>
+    <li>Speed and altitude configuration per waypoint</li>
+    <li>Grid and survey mission generation for mapping applications</li>
+    <li>Geofencing to prevent out-of-bounds flight</li>
+    <li>Rally points for alternate landing locations</li>
+</ul>
+
+<h3>Parameter Configuration</h3>
+<p>
+    Deep parameter editing interface for ArduPilot tuning:
+</p>
+<ul>
+    <li><strong>Organized Parameter Lists:</strong> Grouped by function (attitude control, navigation, safety)</li>
+    <li><strong>Parameter Search:</strong> Find specific settings quickly</li>
+    <li><strong>Description Browser:</strong> Detailed explanations for each parameter</li>
+    <li><strong>Quick Tuning:</strong> Guided wizards for common adjustments</li>
+    <li><strong>Advanced Tuning:</strong> Raw parameter access for experienced users</li>
+</ul>
+
+<h3>Sensor Calibration Workflow</h3>
+<p>
+    Step-by-step calibration guidance:
+</p>
+<ul>
+    <li><strong>Accelerometer:</strong> Level placement or dynamic calibration</li>
+    <li><strong>Compass:</strong> Magnetometer calibration with figure-8 rotation</li>
+    <li><strong>Radio Calibration:</strong> Controller channel mapping and endpoint configuration</li>
+    <li><strong>Airspeed Sensor:</strong> For fixed-wing aircraft (if equipped)</li>
+    <li><strong>ESC Calibration:</strong> Electronic Speed Controller range setup</li>
+</ul>
+
+<div class="image-placeholder">
+    Screenshot: Mission Planner parameter editor and tuning interface
+</div>
+
+<h3>Telemetry Monitoring and Graphing</h3>
+<p>
+    Real-time flight monitoring with charting:
+</p>
+<ul>
+    <li><strong>Real-Time Graphs:</strong> Plot any telemetry parameter against time</li>
+    <li><strong>Flight Data Tab:</strong> Displays position, attitude, sensor values, battery status</li>
+    <li><strong>Flight Path Visualization:</strong> Watch drone's position on map during flight</li>
+    <li><strong>Multi-Parameter Analysis:</strong> Compare multiple parameters simultaneously</li>
+    <li><strong>Data Export:</strong> Save flights as CSV or other formats for external analysis</li>
+</ul>
+
+<h3>Firmware Management</h3>
+<p>
+    Simplified firmware updates:
+</p>
+<ul>
+    <li>Download latest firmware directly from Mission Planner</li>
+    <li>Automatic board detection and appropriate firmware selection</li>
+    <li>One-click firmware flashing with progress indication</li>
+    <li>Rollback capability if needed</li>
+    <li>Custom firmware loading for advanced users</li>
+</ul>
+
+<h2>Vehicle Setup and Configuration Workflow</h2>
+<p>
+    Typical initial setup process using Mission Planner:
+</p>
+
+<h3>Step 1: Connection</h3>
+<pre><code>1. Connect autopilot via USB cable
+2. Select COM port from dropdown
+3. Select baud rate (usually 115200)
+4. Click Connect button
+5. Wait for firmware version and parameters to load</code></pre>
+
+<h3>Step 2: Basic Setup</h3>
+<p>
+    Use the Setup menu to configure essentials:
+</p>
+<pre><code>1. Optional Hardware: Connect telemetry radios, sonar, OSD modules
+2. Motor Test: Verify motor connections and ESC polarity
+3. Compass Calibration: Rotate drone in figure-8 pattern
+4. Accelerometer Calibration: Place on level surface
+5. Radio Calibration: Move control sticks through full range</code></pre>
+
+<h3>Step 3: Advanced Tuning (Optional)</h3>
+<p>
+    Fine-tune flight characteristics:
+</p>
+<ul>
+    <li>PID Tuning: Adjust control loop parameters</li>
+    <li>Failsafe Settings: Behavior on GPS loss, battery low, radio failsafe</li>
+    <li>Sensor Configuration: Compass declination, barometer type selection</li>
+    <li>Advanced Parameters: Specialized settings for custom builds</li>
+</ul>
+
+<h3>Step 4: Mission Planning and Execution</h3>
+<pre><code>1. Switch to Flight Planner tab
+2. Set home location (right-click on map)
+3. Click to add waypoints, specify altitude and actions
+4. Review total distance and estimated flight time
+5. Use Write WPs to upload mission to autopilot
+6. Arm aircraft and switch to Auto mode
+7. Monitor telemetry and logs during flight</code></pre>
+
+<h2>Advanced Features</h2>
+
+<h3>Data Logging and Analysis</h3>
+<p>
+    Mission Planner logs comprehensive flight data:
+</p>
+<ul class="feature-list">
+    <li>Onboard SD card logging at high frequency (up to 200Hz for some parameters)</li>
+    <li>Telemetry logging from ground station for wireless flights</li>
+    <li>Post-flight data analysis tool for debugging issues</li>
+    <li>Custom graphing to identify performance problems or tuning needs</li>
+</ul>
+
+<h3>Simulation (SITL) Integration</h3>
+<p>
+    Mission Planner connects to Software-in-the-Loop simulation:
+</p>
+<ul>
+    <li>Test missions without hardware</li>
+    <li>Verify flight behavior and tuning before field testing</li>
+    <li>Practice mission planning and execution</li>
+</ul>
+
+<h3>Companion Computer Interface</h3>
+<p>
+    Connect external computers for autonomous control:
+</p>
+<ul>
+    <li>Receive MAVLink telemetry from autopilot</li>
+    <li>Send guided mode waypoints or attitude commands</li>
+    <li>Implement computer vision or AI-based navigation</li>
+</ul>
+
+<h2>Comparison: Mission Planner vs QGroundControl</h2>
+
+<table class="comparison-table">
+    <thead>
+        <tr>
+            <th>Aspect</th>
+            <th>Mission Planner</th>
+            <th>QGroundControl</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Platform</strong></td>
+            <td>Windows (primary)</td>
+            <td>Windows, Linux, macOS, Android, iOS</td>
+        </tr>
+        <tr>
+            <td><strong>ArduPilot Features</strong></td>
+            <td>Complete, deep integration</td>
+            <td>Good coverage, some features missing</td>
+        </tr>
+        <tr>
+            <td><strong>PX4 Support</strong></td>
+            <td>Limited</td>
+            <td>Full support</td>
+        </tr>
+        <tr>
+            <td><strong>Parameter Tuning</strong></td>
+            <td>Extensive, organized interface</td>
+            <td>Functional but less comprehensive</td>
+        </tr>
+        <tr>
+            <td><strong>Data Graphing</strong></td>
+            <td>Powerful, many customization options</td>
+            <td>Good basic graphing</td>
+        </tr>
+        <tr>
+            <td><strong>Learning Curve</strong></td>
+            <td>Steeper due to extensive features</td>
+            <td>Gentler, simpler interface</td>
+        </tr>
+        <tr>
+            <td><strong>Community Size</strong></td>
+            <td>Large, mature documentation</td>
+            <td>Growing, active development</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    <strong>Recommendation:</strong> On Windows, choose Mission Planner for ArduPilot projects if you need advanced tuning and analysis. Choose QGroundControl if you want simplicity or cross-platform support. On Linux/macOS, QGroundControl is the better choice for ArduPilot.
+</p>
+
+<h2>Key Strengths</h2>
+<ul class="feature-list">
+    <li>Purpose-built for ArduPilot with unmatched feature depth</li>
+    <li>Sophisticated mission planning and analysis tools</li>
+    <li>Intuitive Windows interface with mature workflow</li>
+    <li>Extensive parameter organization and documentation</li>
+    <li>Powerful data graphing and post-flight analysis</li>
+    <li>Active development and community support</li>
+    <li>No additional cost (free and open-source)</li>
+</ul>
+
+<h2>Firmware Flashing Overview</h2>
+<p>
+    One of Mission Planner's core functions is managing autopilot firmware:
+</p>
+
+<h3>Basic Firmware Update</h3>
+<ol>
+    <li>Connect autopilot via USB</li>
+    <li>Go to Setup → Install Firmware</li>
+    <li>Select your vehicle type (Copter, Plane, Rover, etc.)</li>
+    <li>Choose firmware version (Stable recommended for production)</li>
+    <li>Click Load Custom Firmware or OK to download and flash</li>
+    <li>Wait for completion (usually 1-2 minutes)</li>
+    <li>Autopilot reboots automatically with new firmware</li>
+</ol>
+
+<h3>Custom Firmware (Advanced)</h3>
+<p>
+    For developers modifying ArduPilot source code:
+</p>
+<pre><code>1. Compile your modified firmware
+2. In Setup → Install Firmware, click "Load Custom Firmware"
+3. Select your compiled .bin file
+4. Click Upload Custom Firmware
+5. Flash proceeds as normal</code></pre>
+
+<h2>Getting Started with Mission Planner</h2>
+<p>
+    If you're using Windows and working with ArduPilot:
+</p>
+<ol>
+    <li>Download Mission Planner from the official website</li>
+    <li>Install on your Windows system</li>
+    <li>Connect your ArduPilot autopilot via USB</li>
+    <li>Launch Mission Planner and select COM port</li>
+    <li>Run through the Setup Wizard for initial configuration</li>
+    <li>Practice mission planning in the Flight Planner tab</li>
+    <li>Study the parameter explanations to understand tuning</li>
+</ol>
+
+<div class="success-box">
+    <strong>Windows Users:</strong> If you're on Windows with ArduPilot, Mission Planner offers the most comprehensive feature set. However, also consider QGroundControl for a simpler, cross-platform alternative.
+</div>
+
+<h2>Resources and Support</h2>
+<ul>
+    <li>Official Mission Planner Wiki: Complete documentation</li>
+    <li>ArduPilot Forums: Active community support</li>
+    <li>Parameter Documentation: Extensive explanations built into the interface</li>
+    <li>YouTube Tutorials: Setup and advanced tuning guides</li>
+</ul>
+
+{% endblock %}
